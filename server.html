@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host a Server - Nexora2.0</title>
+    <link rel="stylesheet" href="server-style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Global-Header_MCCB-Logo_300x51.svg" alt="Nexora2.0 Logo">
+            </a>
+        </div>
+        <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">Host Your Own Minecraft Server</h1>
+        <p class="hero-tagline">Set up your own multiplayer server easily and play with friends</p>
+    </section>
+
+    <!-- Important Notice -->
+    <div class="notice-box">
+        <div class="notice-icon">⚠️</div>
+        <div class="notice-content">
+            <h3>Prerequisites</h3>
+            <p><strong>Java Installation Required:</strong> Make sure you have Java 17 or later installed on your system. 
+            <a href="https://www.java.com/download/" target="_blank" rel="noopener noreferrer">Download Java here</a></p>
+        </div>
+    </div>
+
+    <!-- Steps Container -->
+    <div class="steps-container">
+        
+        <!-- Step 1 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-icon">📥</div>
+                <h2>Download Server</h2>
+            </div>
+            <div class="step-content">
+                <p>Download the official Minecraft Java Edition server file from the official Minecraft website. This is the server software provided by Mojang.</p>
+                <div class="info-box">
+                    <span class="info-icon">ℹ️</span>
+                    <p>Create a new folder on your computer specifically for your server files to keep everything organized.</p>
+                </div>
+                <a href="https://www.minecraft.net/en-us/download/server" target="_blank" rel="noopener noreferrer" class="action-btn">
+                    Download Server File
+                </a>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-icon">🚀</div>
+                <h2>Run the Server</h2>
+            </div>
+            <div class="step-content">
+                <p>Move the downloaded <code>server.jar</code> file to your server folder. Open a command prompt or terminal in that folder and run the following command:</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-label">Command</span>
+                        <button class="copy-btn" data-code="java -Xmx4G -Xms4G -jar server.jar nogui">Copy</button>
+                    </div>
+                    <code>java -Xmx4G -Xms4G -jar server.jar nogui</code>
+                </div>
+                <div class="tip-box">
+                    <span class="tip-icon">💡</span>
+                    <p><strong>Memory Settings:</strong> <code>-Xmx4G</code> sets maximum RAM to 4GB. Adjust based on your system (e.g., <code>-Xmx2G</code> for 2GB).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-icon">📝</div>
+                <h2>Accept EULA</h2>
+            </div>
+            <div class="step-content">
+                <p>The server will stop and create an <code>eula.txt</code> file. Open this file with a text editor (like Notepad) and change:</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-label">eula.txt</span>
+                    </div>
+                    <code>eula=false</code>
+                    <div class="code-arrow">↓</div>
+                    <code class="highlighted">eula=true</code>
+                </div>
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <p>By changing this to <code>true</code>, you are agreeing to the <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">Minecraft EULA</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div class="step-icon">✅</div>
+                <h2>Start Server</h2>
+            </div>
+            <div class="step-content">
+                <p>Run the server command again. This time, the server will fully start and generate your world:</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-label">Command</span>
+                        <button class="copy-btn" data-code="java -Xmx4G -Xms4G -jar server.jar nogui">Copy</button>
+                    </div>
+                    <code>java -Xmx4G -Xms4G -jar server.jar nogui</code>
+                </div>
+                <p>Once you see <code>"Done!"</code> in the console, your server is ready! Share your IP address with friends so they can join.</p>
+                <div class="success-box">
+                    <span class="success-icon">🎉</span>
+                    <p><strong>Congratulations!</strong> Your Minecraft server is now running. Players can connect using your local IP address.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Tips -->
+        <div class="step-card additional-tips">
+            <div class="step-header">
+                <div class="step-icon">📚</div>
+                <h2>Additional Tips</h2>
+            </div>
+            <div class="step-content">
+                <ul class="tips-list">
+                    <li>
+                        <span class="tip-bullet">🔧</span>
+                        <div>
+                            <strong>Server Properties:</strong> Edit <code>server.properties</code> to customize game mode, difficulty, max players, and more.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tip-bullet">🌐</span>
+                        <div>
+                            <strong>Port Forwarding:</strong> To allow friends outside your network to join, you'll need to set up port forwarding on your router (default port: 25565).
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tip-bullet">🛡️</span>
+                        <div>
+                            <strong>Whitelist:</strong> Use the <code>whitelist.json</code> file or command <code>/whitelist add [player]</code> to control who can join.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tip-bullet">💾</span>
+                        <div>
+                            <strong>Backups:</strong> Regularly backup your world folder to prevent data loss.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="tip-bullet">⚡</span>
+                        <div>
+                            <strong>Performance:</strong> Consider using optimized server software like Paper or Fabric for better performance.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="server-script.js"></script>
+</body>
+</html>

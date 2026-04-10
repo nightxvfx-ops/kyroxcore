@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KyroxCORE - Minecraft Content Browser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="enhanced-ui.css">
+    <link rel="stylesheet" href="advanced-effects.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Custom Cursor (Disabled) -->
+    <div class="custom-cursor" style="display: none !important;"></div>
+    <div class="cursor-trail" style="display: none !important;"></div>
+
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Background Glowing Orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <div class="loading-logo">KyroxCORE</div>
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading amazing content...</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Global-Header_MCCB-Logo_300x51.svg" alt="Nexora2.0 Logo">
+            </a>
+        </div>
+        
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <ul class="nav-menu">
+            <li class="nav-item active" data-type="mod">Mods</li>
+            <li class="nav-item" data-type="plugin">Plugins</li>
+            <li class="nav-item" data-type="shader">Shaders</li>
+            <li class="nav-item" data-type="resourcepack">Resource Packs</li>
+            
+            <li class="dropdown">
+                <button class="dropdown-toggle">More Tools ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="tools.html#resource-pack">Custom Resource Pack</a></li>
+                    <li><a href="tools.html#character-designer">Character Designer</a></li>
+                </ul>
+            </li>
+            
+            <li class="nav-item" onclick="location.href='server.html'">Host a Server</li>
+            <li class="nav-item login-btn">Login</li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-animation"></div>
+        <img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/logos/Global-Header_MCCB-Logo_300x51.svg" alt="Nexora2.0 Logo" class="hero-logo">
+        <h1 class="hero-title">Discover Minecraft Content</h1>
+        <p class="hero-tagline">Your ultimate destination for mods, shaders, plugins, and resource packs. Explore thousands of community-created content to enhance your gaming experience.</p>
+        
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search for mods, shaders, plugins..." class="search-input">
+            <button id="searchBtn" class="search-btn">Search</button>
+        </div>
+        
+        <div class="hero-buttons">
+            <button class="hero-btn primary" id="exploreModsBtn">Explore Mods</button>
+            <button class="hero-btn secondary" id="trendingBtn">Trending</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number" data-target="150000">0</div>
+                <div class="stat-label">Total Mods</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⬇️</div>
+                <div class="stat-number" data-target="50000000">0</div>
+                <div class="stat-label">Total Downloads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number" data-target="2000000">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number" data-target="95">0</div>
+                <div class="stat-label">Satisfaction Rate %</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <h2 class="section-title">📂 Browse Categories</h2>
+        <div class="categories-grid">
+            <div class="category-card" data-type="mod">
+                <div class="category-icon">🎮</div>
+                <h3>Mods</h3>
+                <p>Enhance gameplay</p>
+            </div>
+            <div class="category-card" data-type="shader">
+                <div class="category-icon">✨</div>
+                <h3>Shaders</h3>
+                <p>Beautiful visuals</p>
+            </div>
+            <div class="category-card" data-type="plugin">
+                <div class="category-icon">🔌</div>
+                <h3>Plugins</h3>
+                <p>Server features</p>
+            </div>
+            <div class="category-card" data-type="resourcepack">
+                <div class="category-icon">🎨</div>
+                <h3>Resource Packs</h3>
+                <p>New textures</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Mod of the Day -->
+    <section class="featured-section">
+        <h2 class="section-title">⭐ Featured Mod of the Day</h2>
+        <div class="featured-card" id="featuredMod">
+            <div class="featured-badge">🏆 Featured</div>
+            <div class="featured-content">
+                <div class="featured-icon">
+                    <img src="https://via.placeholder.com/200" alt="Featured Mod" id="featuredIcon">
+                </div>
+                <div class="featured-info">
+                    <h3 id="featuredTitle">Loading...</h3>
+                    <p id="featuredDescription">Fetching amazing content...</p>
+                    <div class="featured-stats">
+                        <span class="stat">⬇ <span id="featuredDownloads">0</span> downloads</span>
+                        <span class="stat">❤ <span id="featuredFollowers">0</span> followers</span>
+                    </div>
+                    <button class="featured-btn" id="featuredDownloadBtn">Download Now 🚀</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Mods Section -->
+    <section class="trending-section">
+        <h2 class="section-title">🔥 Trending Now</h2>
+        <div class="trending-container">
+            <div class="trending-scroll" id="trendingMods">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Animation -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Loading content...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div id="error" class="error hidden"></div>
+
+    <!-- Results Section -->
+    <section class="dashboard-section">
+        <div class="dashboard-layout">
+            <!-- Filter Sidebar -->
+            <aside class="filter-sidebar" id="filterSidebar">
+                <div class="sidebar-header">
+                    <h3>🔍 Filters</h3>
+                    <button class="close-sidebar" id="closeSidebar">&times;</button>
+                </div>
+
+                <!-- Game Version Filter -->
+                <div class="filter-section">
+                    <div class="filter-header" data-filter="version">
+                        <h4>Game Version</h4>
+                        <span class="filter-toggle">▼</span>
+                    </div>
+                    <div class="filter-content" id="versionFilter">
+                        <input type="text" class="filter-search" placeholder="Search version..." id="versionSearch">
+                        <div class="filter-options" id="versionOptions">
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.21.4"> 1.21.4
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.21.3"> 1.21.3
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.21.2"> 1.21.2
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.21.1"> 1.21.1
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.21"> 1.21
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.20.4"> 1.20.4
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.20.3"> 1.20.3
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.20.2"> 1.20.2
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.20.1" checked> 1.20.1
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.19.4"> 1.19.4
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.19.3"> 1.19.3
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.19.2"> 1.19.2
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.18.2"> 1.18.2
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" value="1.16.5"> 1.16.5
+                            </label>
+                        </div>
+                        <button class="show-more-btn" id="showMoreVersions">Show More</button>
+                    </div>
+                </div>
+
+                <!-- Loader Filter -->
+                <div class="filter-section">
+                    <div class="filter-header" data-filter="loader">
+                        <h4>Mod Loader</h4>
+                        <span class="filter-toggle">▼</span>
+                    </div>
+                    <div class="filter-content" id="loaderFilter">
+                        <label class="filter-option">
+                            <input type="checkbox" value="fabric" checked> Fabric
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="forge" checked> Forge
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="neoforge"> NeoForge
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="quilt"> Quilt
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-section">
+                    <div class="filter-header" data-filter="category">
+                        <h4>Category</h4>
+                        <span class="filter-toggle">▼</span>
+                    </div>
+                    <div class="filter-content" id="categoryFilter">
+                        <label class="filter-option">
+                            <input type="checkbox" value="adventure"> Adventure
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="optimization"> Optimization
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="decoration"> Decoration
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="utility"> Utility
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="technology"> Technology
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="magic"> Magic
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="storage"> Storage
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="combat"> Combat
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Environment Filter -->
+                <div class="filter-section">
+                    <div class="filter-header" data-filter="environment">
+                        <h4>Environment</h4>
+                        <span class="filter-toggle">▼</span>
+                    </div>
+                    <div class="filter-content" id="environmentFilter">
+                        <label class="filter-option">
+                            <input type="checkbox" value="client" checked> Client
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" value="server" checked> Server
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="filter-section">
+                    <div class="filter-header" data-filter="sort">
+                        <h4>Sort By</h4>
+                        <span class="filter-toggle">▼</span>
+                    </div>
+                    <div class="filter-content" id="sortFilter">
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="relevance" checked> Relevance
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="downloads"> Downloads
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="newest"> Newest
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="updated"> Recently Updated
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="sort" value="follows"> Followers
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Clear Filters Button -->
+                <button class="clear-filters-btn" id="clearFilters">
+                    🗑️ Clear All Filters
+                </button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Results Header -->
+                <div class="results-header">
+                    <div class="results-info">
+                        <span class="results-count" id="resultsCount">Loading...</span>
+                        <button class="mobile-filter-btn" id="mobileFilterBtn">
+                            🔍 Filters
+                        </button>
+                    </div>
+                    <div class="results-controls">
+                        <div class="view-toggle">
+                            <button class="view-btn active" id="gridViewBtn" title="Grid View">
+                                ⊞
+                            </button>
+                            <button class="view-btn" id="listViewBtn" title="List View">
+                                ☰
+                            </button>
+                        </div>
+                        <div class="pagination" id="pagination">
+                            <button class="page-btn" id="prevPage" disabled>← Prev</button>
+                            <span class="page-numbers" id="pageNumbers"></span>
+                            <button class="page-btn" id="nextPage">Next →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Grid -->
+                <div id="results" class="results-grid grid-view"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="features-section">
+        <h2 class="section-title">💎 Why Choose Nexora2.0</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast Downloads</h3>
+                <p>Lightning-fast download speeds with optimized servers worldwide</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Easy Search</h3>
+                <p>Powerful search and filtering to find exactly what you need</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Safe Content</h3>
+                <p>All mods are verified and scanned for safety and compatibility</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Modern UI</h3>
+                <p>Beautiful, intuitive interface designed for the best experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Uploads Section -->
+    <section class="recent-section">
+        <h2 class="section-title">🆕 Recent Uploads</h2>
+        <div id="recentUploads" class="recent-grid">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KyroxCORE</h3>
+                <p>Your ultimate Minecraft content platform. Discover, download, and enjoy the best mods, shaders, and more.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Discord">💬</a>
+                    <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-link" aria-label="GitHub">💻</a>
+                    <a href="#" class="social-link" aria-label="YouTube">📺</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="server.html">Host a Server</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="tools.html">Tools</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">DMCA</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 KyroxCORE. All rights reserved. Made with ❤️ for the Minecraft community.</p>
+        </div>
+    </footer>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Select Version</h2>
+            
+            <div id="modalLoading" class="modal-loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching versions...</p>
+            </div>
+
+            <div id="modalError" class="modal-error hidden"></div>
+
+            <div id="modalForm" class="modal-form hidden">
+                <div class="form-group">
+                    <label for="mcVersion">Minecraft Version</label>
+                    <select id="mcVersion" class="modal-select">
+                        <option value="">Select Minecraft Version</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="loader">Mod Loader</label>
+                    <select id="loader" class="modal-select">
+                        <option value="">Select Loader</option>
+                    </select>
+                </div>
+
+                <button id="downloadBtn" class="modal-download-btn">Download Now 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content login-modal">
+            <span class="modal-close">&times;</span>
+            
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Signup</button>
+            </div>
+            
+            <form id="loginForm" class="login-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" minlength="6" required>
+                </div>
+                <button type="submit" class="modal-btn">Login</button>
+            </form>
+            
+            <form id="signupForm" class="login-form">
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)" minlength="6" required>
+                </div>
+                <button type="submit" class="modal-btn">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="advanced-effects.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

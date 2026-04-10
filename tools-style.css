@@ -1,0 +1,417 @@
+/* ==========================================
+   CSS Variables & Global Reset
+   ========================================== */
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
+    --neon-cyan: #00d4ff;
+    --neon-purple: #9d4edd;
+    --neon-blue: #0066ff;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --border-glow: rgba(0, 212, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-tertiary) 100%);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Navbar Styles
+   ========================================== */
+.navbar {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-glow);
+    transition: all 0.3s ease;
+}
+
+.navbar:hover {
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+}
+
+.logo a {
+    display: inline-block;
+}
+
+.logo img {
+    max-width: 200px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+    transition: all 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.8));
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+/* ==========================================
+   Hero Section
+   ========================================== */
+.hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.hero-tagline {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6));
+    }
+}
+
+/* ==========================================
+   Tools Container
+   ========================================== */
+.tools-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+/* ==========================================
+   Tool Cards
+   ========================================== */
+.tool-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-glow);
+    border-radius: 30px;
+    padding: 50px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardFadeIn 0.6s ease forwards;
+}
+
+.tool-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.tool-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tool-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    background: var(--bg-card-hover);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 20px 50px rgba(0, 212, 255, 0.3);
+}
+
+.tool-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.tool-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.tool-description {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.tool-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.tool-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.tool-features li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(10px);
+}
+
+.feature-icon {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.tool-features li span:last-child {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.tool-btn {
+    padding: 18px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: not-allowed;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(157, 78, 221, 0.3);
+    opacity: 0.6;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   Coming Soon Banner
+   ========================================== */
+.coming-soon-banner {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(157, 78, 221, 0.1));
+    border: 2px solid var(--border-glow);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.8s ease 0.3s backwards;
+}
+
+.banner-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.coming-soon-banner h3 {
+    font-size: 1.8rem;
+    color: var(--neon-cyan);
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.coming-soon-banner p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* ==========================================
+   Responsive Design - Tablet
+   ========================================== */
+@media (max-width: 1024px) {
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .tool-card {
+        padding: 40px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* ==========================================
+   Responsive Design - Mobile
+   ========================================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .logo img {
+        max-width: 150px;
+    }
+
+    .back-btn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 40px 20px 30px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+    }
+
+    .tools-container {
+        padding: 15px;
+    }
+
+    .tool-card {
+        padding: 30px;
+    }
+
+    .tool-icon {
+        font-size: 3rem;
+    }
+
+    .tool-title {
+        font-size: 1.6rem;
+    }
+
+    .tool-description {
+        font-size: 1rem;
+    }
+
+    .tool-features li {
+        padding: 10px 15px;
+    }
+
+    .coming-soon-banner {
+        padding: 30px 20px;
+    }
+
+    .coming-soon-banner h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ==========================================
+   Responsive Design - Small Mobile
+   ========================================== */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.6rem;
+    }
+
+    .hero-tagline {
+        font-size: 0.9rem;
+    }
+
+    .tool-card {
+        padding: 25px;
+    }
+
+    .tool-title {
+        font-size: 1.4rem;
+    }
+
+    .tool-btn {
+        padding: 15px 30px;
+        font-size: 16px;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+}

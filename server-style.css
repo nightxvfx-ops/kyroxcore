@@ -1,0 +1,623 @@
+/* ==========================================
+   CSS Variables & Global Reset
+   ========================================== */
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
+    --neon-cyan: #00d4ff;
+    --neon-purple: #9d4edd;
+    --neon-blue: #0066ff;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --error-color: #ff4757;
+    --success-color: #2ed573;
+    --warning-color: #ffa502;
+    --info-color: #00d4ff;
+    --border-glow: rgba(0, 212, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-tertiary) 100%);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   Navbar Styles
+   ========================================== */
+.navbar {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-glow);
+    transition: all 0.3s ease;
+}
+
+.navbar:hover {
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+}
+
+.logo a {
+    display: inline-block;
+}
+
+.logo img {
+    max-width: 200px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+    transition: all 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.8));
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+/* ==========================================
+   Hero Section
+   ========================================== */
+.hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.hero-tagline {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6));
+    }
+}
+
+/* ==========================================
+   Notice Box
+   ========================================== */
+.notice-box {
+    max-width: 1000px;
+    margin: 30px auto;
+    background: linear-gradient(135deg, rgba(255, 165, 2, 0.15), rgba(255, 165, 2, 0.05));
+    border: 2px solid var(--warning-color);
+    border-radius: 20px;
+    padding: 25px 30px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    animation: slideIn 0.5s ease;
+}
+
+.notice-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.notice-content h3 {
+    color: var(--warning-color);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.notice-content p {
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.notice-content a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.notice-content a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================
+   Steps Container
+   ========================================== */
+.steps-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ==========================================
+   Step Cards
+   ========================================== */
+.step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 25px;
+    padding: 35px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.step-card:nth-child(1) { animation-delay: 0.1s; }
+.step-card:nth-child(2) { animation-delay: 0.2s; }
+.step-card:nth-child(3) { animation-delay: 0.3s; }
+.step-card:nth-child(4) { animation-delay: 0.4s; }
+.step-card:nth-child(5) { animation-delay: 0.5s; }
+
+.step-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--neon-cyan);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+    color: var(--bg-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.step-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.step-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.step-content p {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.step-content code {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--neon-cyan);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+/* ==========================================
+   Code Blocks
+   ========================================== */
+.code-block {
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid var(--border-glow);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.code-block:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+}
+
+.code-header {
+    background: rgba(0, 212, 255, 0.1);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-glow);
+}
+
+.code-label {
+    color: var(--neon-cyan);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.copy-btn {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+    border: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.copy-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+}
+
+.copy-btn.copied {
+    background: var(--success-color);
+}
+
+.code-block code {
+    display: block;
+    padding: 20px;
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.code-block code.highlighted {
+    color: var(--success-color);
+    background: rgba(46, 213, 73, 0.1);
+}
+
+.code-arrow {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--neon-cyan);
+    padding: 10px;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+/* ==========================================
+   Info/Tip/Warning/Success Boxes
+   ========================================== */
+.info-box, .tip-box, .warning-box, .success-box {
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.info-box {
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid var(--info-color);
+}
+
+.tip-box {
+    background: rgba(157, 78, 221, 0.1);
+    border: 2px solid var(--neon-purple);
+}
+
+.warning-box {
+    background: rgba(255, 165, 2, 0.1);
+    border: 2px solid var(--warning-color);
+}
+
+.success-box {
+    background: rgba(46, 213, 73, 0.1);
+    border: 2px solid var(--success-color);
+}
+
+.info-box .info-icon,
+.tip-box .tip-icon,
+.warning-box .warning-icon,
+.success-box .success-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.info-box p,
+.tip-box p,
+.warning-box p,
+.success-box p {
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.info-box code,
+.tip-box code,
+.warning-box code,
+.success-box code {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.warning-box a,
+.success-box a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.warning-box a:hover,
+.success-box a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   Action Button
+   ========================================== */
+.action-btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+    color: var(--bg-primary);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+    text-align: center;
+    align-self: flex-start;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 212, 255, 0.6);
+}
+
+/* ==========================================
+   Tips List
+   ========================================== */
+.tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tips-list li {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.tips-list li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(10px);
+}
+
+.tip-bullet {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.tips-list li div {
+    flex: 1;
+}
+
+.tips-list li strong {
+    color: var(--neon-cyan);
+}
+
+.tips-list li code {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--neon-cyan);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+/* ==========================================
+   Responsive Design - Tablet
+   ========================================== */
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .step-card {
+        padding: 30px;
+    }
+}
+
+/* ==========================================
+   Responsive Design - Mobile
+   ========================================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .logo img {
+        max-width: 150px;
+    }
+
+    .back-btn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 40px 20px 30px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+    }
+
+    .notice-box {
+        flex-direction: column;
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .steps-container {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .step-card {
+        padding: 25px;
+    }
+
+    .step-header {
+        flex-wrap: wrap;
+    }
+
+    .step-header h2 {
+        font-size: 1.5rem;
+        width: 100%;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .step-icon {
+        font-size: 1.5rem;
+    }
+
+    .code-block code {
+        font-size: 0.95rem;
+        padding: 15px;
+    }
+
+    .action-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .tips-list li {
+        padding: 15px;
+    }
+}
+
+/* ==========================================
+   Responsive Design - Small Mobile
+   ========================================== */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.6rem;
+    }
+
+    .hero-tagline {
+        font-size: 0.9rem;
+    }
+
+    .step-card {
+        padding: 20px;
+    }
+
+    .step-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .code-block code {
+        font-size: 0.85rem;
+    }
+
+    .tips-list li {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
